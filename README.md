@@ -7,31 +7,21 @@ A Python and OpenCV mini-project that recognizes a registered user through a web
 
 ## How It Works
 ```mermaid
-graph TD
-    subgraph S1 [1. Input & Pre-Processing]
-        A([Webcam Live Frame]) --> B[Haar Cascade Face Detection]
-        B --> C[Convert to Grayscale & Resize]
-    end
+graph LR
+    A(["Webcam Frame"]) --> B["Haar Cascade\nFace Detection"]
+    B --> C["Grayscale\n& Resize"]
+    C --> D["LBPH Model\nPrediction"]
+    D --> E{"Distance\nbelow 75?"}
+    E -->|Yes| F[("Log to\nAttendance.csv")]
+    E -->|No| G["Skip\n(Unknown)"]
 
-    subgraph S2 [2. Recognition]
-        C --> D[LBPH Face Recognizer]
-        D --> E{Label 0 & Distance below 75?}
-    end
-
-    subgraph S3 [3. Attendance Logging]
-        E -->|Yes| F[Match Confirmed: Registered User]
-        F --> G[(Append Name, Date & Time to Attendance.csv)]
-        E -->|No| H[Unknown Face - Skip Logging]
-    end
-
-    style A fill:#1e293b,stroke:#475569,color:#f8fafc
-    style B fill:#0f172a,stroke:#38bdf8,color:#f8fafc
-    style C fill:#0f172a,stroke:#38bdf8,color:#f8fafc
-    style D fill:#1e1b4b,stroke:#818cf8,color:#f8fafc
-    style E fill:#312e81,stroke:#a5b4fc,color:#f8fafc
-    style F fill:#064e3b,stroke:#34d399,color:#ecfdf5
-    style G fill:#065f46,stroke:#10b981,color:#ecfdf5
-    style H fill:#4c0519,stroke:#fb7185,color:#fff1f2
+    style A fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
+    style B fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px,color:#0f172a
+    style C fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px,color:#0f172a
+    style D fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#4c1d95
+    style E fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
+    style F fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    style G fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
 ```
 
 ---
