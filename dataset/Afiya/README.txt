@@ -1,0 +1,1 @@
+Run attendance.py to save Afiya's 50 face samples in this folder.\n
